@@ -22,7 +22,7 @@ I gave GPT-6.3 Astra at high reasoning effort four fictional tasks and four deli
 
 On a separate practical task where file reads were allowed, **both setups completed the task**. This shows that descriptions can help when the skill name is uninformative and other context is unavailable. Four cases do not estimate real-world accuracy or show that enabling descriptions is always worth the extra context.
 
-A simple repeat: use four invented skills with opaque names, one clear description per skill, and four tasks with an answer key. Run matched fresh sessions with descriptions hidden and visible. Shuffle the names for a second pass. Score selection and actual task completion separately. If you allow file reads, record that as a different condition. This is a recipe for a new trial, not a distribution of the original run files.
+[Try the four-task repeat](astra-skill-discovery-rerun.md): copyable prompts, two matched catalogues, an answer key, and a scoring table. The fixture is newly written; it does not reproduce the original run files.
 
 ## Why I kept plain Astra as a control
 
