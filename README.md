@@ -7,6 +7,10 @@ I build tools for checking what AI agents actually did: which sources support a 
 - [Deep Research Circuit](https://github.com/drparhamahmadian-crypto/deep-research-circuit) keeps research claims and their sources together. [v0.2.0](https://github.com/drparhamahmadian-crypto/deep-research-circuit/releases/tag/v0.2.0) includes an offline example with fictional data and 59 automated checks. The checks catch structural problems; they do not certify that a claim is true.
 - [Palinode Loop](https://github.com/drparhamahmadian-crypto/palinode-loop) records agent failures as reviewable lessons, with evidence attached and a human decision before a lesson becomes a rule.
 
+### Research notes
+
+- [When skill descriptions mattered in Codex](notes/astra-skill-discovery.md): a GPT-6.3 Astra evaluation with fictional tasks, a plain-model comparison, and limits on what the results show.
+
 ### Upstream work
 
 - [Hindsight #6488](https://github.com/hindsightai/hindsight/issues/6488): I reported that host-added text was interfering with memory searches. The maintainer's [fix #6491](https://github.com/hindsightai/hindsight/pull/6491) shipped in [v1.2.1](https://github.com/hindsightai/hindsight/releases/tag/v1.2.1).
