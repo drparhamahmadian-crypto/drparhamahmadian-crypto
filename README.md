@@ -7,6 +7,8 @@ I build tools for checking what AI agents actually did: which sources support a 
 - [Deep Research Circuit](https://github.com/drparhamahmadian-crypto/deep-research-circuit) keeps research claims and their sources together. [v0.2.0](https://github.com/drparhamahmadian-crypto/deep-research-circuit/releases/tag/v0.2.0) includes an offline example with fictional data and 59 automated checks. The checks catch structural problems; they do not certify that a claim is true.
 - [Palinode Loop](https://github.com/drparhamahmadian-crypto/palinode-loop) records agent failures as reviewable lessons, with evidence attached and a human decision before a lesson becomes a rule.
 
+- [Agent Workbench](https://github.com/drparhamahmadian-crypto/agent-workbench) packages ten standalone skills for evidence review, task handoff and checking deliverables, each with a fictional check.
+
 ### Research notes
 
 - [When skill descriptions mattered in Codex](notes/astra-skill-discovery.md): a GPT-6.3 Astra evaluation with fictional tasks, a plain-model comparison, and limits on what the results show.
