@@ -32,3 +32,9 @@ This is a proposed acceptance test for an unmodified Hindsight integration, not 
 3. Repeat with a genuinely over-budget input. Check that the cap is respected and record whether the formatter can emit an approval without its condition. Use this as a separate boundary case, not as evidence that the first case works.
 
 This checks a downstream concern complementary to [Hindsight’s source search and sliced-read RFC](https://github.com/hindsightai/hindsight/issues/7312): whether complete source evidence, once retrieved, still reaches the model intact.
+
+## Separate local hook changes
+
+The installed Codex and Claude Code prompt-hook bundles were also patched locally. A comparison with the pre-change copies showed that both gained a task-focused recall query and a refresh when the user makes a new, explicit request to revisit a prior decision. The hooks also add a reminder to check the source, speaker and date before relying on a remembered status. This is separate from the excerpt-formatting benchmark above.
+
+Both clients passed 11 local conversation-routing checks. This does not establish that stock Hindsight fails those cases. There is related upstream work on [excluding host-added text from recall queries](https://github.com/hindsightai/hindsight/issues/6488), so a future upstream proposal should isolate the fresh-history-request case and reproduce it against an unmodified release before claiming a distinct bug.
