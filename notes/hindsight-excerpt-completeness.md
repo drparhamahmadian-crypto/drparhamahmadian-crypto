@@ -1,0 +1,24 @@
+# Keeping retrieved evidence intact under a fixed token budget
+
+**Local Hindsight integration experiment, 17 December 2026.** This is a test of an Astra-assisted local change, not a patch merged into Hindsight upstream. No private conversations or deployment details are included here.
+
+## What changed
+
+A search could find the right source but clip out the qualification that made it useful, such as a later correction or a condition on an approval. The patch preserves complete selected excerpts when they fit the existing 1,000-token budget. It checks the excerpt against the current source, speaker and displayed date. If the selected set is too long, it retains the earlier clipping behaviour. Retrieval models, ranking, candidate limits and the token cap were unchanged.
+
+## What we measured
+
+| Comparison | Before | After |
+| --- | ---: | ---: |
+| Targeted fictional cases, fixed ranking | 16/24 complete | 24/24 complete |
+| Separate fictional cases, with local embedding and ranking | 17/24 complete | 24/24 complete |
+| Materially incorrect answers on the separate set | 0 | 0 |
+| Mean excerpt tokens on the separate set | 379 | 483 |
+
+The separate set used an isolated index of 64 fictional records and contained 12 multi-source questions and four questions without a confirmed answer. Both variants used the same vectors and ranking scores. Two readers using the same model each received a shuffled, balanced mix of variants, seeing one variant per question. Two AI graders agreed on all 48 answers before the variants were revealed. These were not human ratings.
+
+A saved-score replay of 1,540 public LoCoMo questions with simulated source headers showed **no change**: none of the 1,533 questions with selected excerpts needed clipping. The installed Claude Code and Codex prompt hooks each passed 24 synthetic delivery checks; both fell back to the original lookup when the isolated search service was made unavailable.
+
+## What this does not show
+
+The fictional test deliberately included long sources. It shows better completeness in that setting, not a general improvement in accuracy or a lower error rate. The patch cannot recover records that retrieval misses or decide whether a later record supersedes an otherwise valid old one. The full fixtures and patch are not part of this note.
