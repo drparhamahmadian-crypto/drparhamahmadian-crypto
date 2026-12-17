@@ -11,6 +11,8 @@ I build tools for checking what AI agents actually did: which sources support a 
 
 - [When skill descriptions mattered in Codex](notes/astra-skill-discovery.md): a GPT-6.3 Astra evaluation with fictional tasks, a plain-model comparison, and limits on what the results show.
 
+- [Keeping retrieved evidence intact](notes/hindsight-excerpt-completeness.md): a local Hindsight experiment improved complete answers from 17/24 to 24/24 on a small fictional set, with no change on the public replay.
+
 ### Upstream work
 
 - [Hindsight #6488](https://github.com/hindsightai/hindsight/issues/6488): I reported that host-added text was interfering with memory searches. The maintainer's [fix #6491](https://github.com/hindsightai/hindsight/pull/6491) shipped in [v1.2.1](https://github.com/hindsightai/hindsight/releases/tag/v1.2.1).
