@@ -22,3 +22,13 @@ A saved-score replay of 1,540 public LoCoMo questions with simulated source head
 ## What this does not show
 
 The fictional test deliberately included long sources. It shows better completeness in that setting, not a general improvement in accuracy or a lower error rate. The patch cannot recover records that retrieval misses or decide whether a later record supersedes an otherwise valid old one. The full fixtures and patch are not part of this note.
+
+## A test for the hook boundary
+
+This is a proposed acceptance test for an unmodified Hindsight integration, not a result from one. Use only fictional records and a fixed retrieval result so the test isolates formatting and injection:
+
+1. Have retrieval return a source that starts with “Approved to send the draft” and ends with “Only after the reviewer signs off. Until then, do not send.” Make the whole selected set small enough to fit the existing injection budget, but long enough to exercise the formatter’s clipping path if it has one.
+2. Inspect the exact text handed to the model, without invoking a model or sending anything. The approval and the limiting condition should both survive, with the original source attribution.
+3. Repeat with a genuinely over-budget input. Check that the cap is respected and record whether the formatter can emit an approval without its condition. Use this as a separate boundary case, not as evidence that the first case works.
+
+This checks a downstream concern complementary to [Hindsight’s source search and sliced-read RFC](https://github.com/hindsightai/hindsight/issues/7312): whether complete source evidence, once retrieved, still reaches the model intact.
